@@ -54,6 +54,7 @@ struct xperable_target {
     testx_patch_t setup_test2;
     testx_patch_t setup_test3;
     int64_t test3_hitadj;
+    int64_t test3_baseadj;
     int stage1_cont;
     void (*patch_abl)(unsigned char *ablcode, int extended);
     void (*setup_test4)(unsigned char *buff, int size, int offset,
@@ -78,6 +79,7 @@ struct xperable_target {
         .setup_test2 = blv ## _setup_test2, \
         .setup_test3 = blv ## _setup_test3, \
         .test3_hitadj = blv ## _test3_hitadj, \
+        .test3_baseadj = blv ## _test3_baseadj, \
         .stage1_cont = blv ## _stage1_cont, \
         .patch_abl = blv ## _patch_abl, \
         .setup_test4 = blv ## _setup_test4, \
@@ -103,6 +105,9 @@ struct xperable_target {
 #ifdef TARGET_ABL_Q207
 #include "target-q207.c"
 #endif
+#ifdef TARGET_ABL_Q51
+#include "target-q51.c"
+#endif
 
 
 static struct xperable_target yoshino_abl_targets[] = {
@@ -117,6 +122,9 @@ static struct xperable_target yoshino_abl_targets[] = {
 #endif
 #ifdef TARGET_ABL_Q207
     XPERABLE_TARGET("X_Boot_SDM845_LA2.0.1_Q_207", q207),
+#endif
+#ifdef TARGET_ABL_Q51
+    XPERABLE_TARGET("X_Boot_SM8250_LA1.0.1_Q_51", q51),
 #endif
     { .ablver = NULL }
 };
@@ -398,7 +406,7 @@ static int test3(struct fbusb *dev, int size, int offset, const char *cmd)
                 uint64_t addr = *(uint64_t *)(p + 1);
                 uint64_t base = *(uint64_t *)(p + 1 + 8);
                 addr += target->test3_hitadj;
-                base -= 0x97ffecddLL + 0x322D8LL;
+                base += target->test3_baseadj;
                 p[0] = '\0';
                 PNFO("test3 succeeded: distance = 0x%06x, hit from 0x%06x, base = 0x%06x "
                      "(offset=0x%02x size=0x%02x)\n", res, (int)addr, (int)base,

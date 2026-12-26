@@ -1,0 +1,6 @@
+﻿iter=2 exit=0 ok=True base=0x994b4000 buf=0x993b4000 dist=0x00100000
+iter=2 reboot_ready=True
+iter=3 exit=0 ok=True base=0x994b4000 buf=0x993b4000 dist=0x00100000
+iter=3 reboot_ready=True
+iter=4 exit=0 ok=True base=0x994ab000 buf=0x993ab000 dist=0x00100000
+iter=4 reboot_ready=True

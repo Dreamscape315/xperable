@@ -9,6 +9,12 @@ phones with many region specific models for Yoshino platform.
 And Sony Xperia XZ2 / XZ2 Compact / XZ2 Premium / XZ3 with region specific
 models for Tama platform.
 
+This fork additionally supports the Sony Xperia 5 II (SOG02, SM8250,
+bootloader ``X_Boot_SM8250_LA1.0.1_Q_51``) - see `SM8250 Device Setup
+(Xperia 5 II / SOG02)`_ below. The SOG02 port was developed and device-tested
+by the fork author; technical details are in ``docs/SOG02-unlock-writeup.md``
+and a porting guide for other models is in ``docs/PORTING-GUIDE.md``.
+
 The exploit achieves arbitrary code execution in fastboot providing arbitrary
 memory access via fastboot usb interface to non-secure world RAM regions
 in Qualcomm Secondary Bootloader, i.e. XBL (eXtensible Boot Loader) with ABL
@@ -142,6 +148,141 @@ International Tama devices have newer version of bootloader in the latest
 firmware versions, so you may need to downgrade in order to use the exploit.
 Flash only the ``boot`` subdirectory of 52.0.A.8.50 stock fw version skipping
 flash of everything else.
+
+
+SM8250 Device Setup (Xperia 5 II / SOG02)
+------------------------------------------
+
+Supported devices (both tested and confirmed with the same q51 target,
+LinuxLoader blob and memory layout ``D = 0x100000``):
+
+- Sony Xperia 5 II **SOG02** (``pdx206``, KDDI/au, SM8250), firmware
+  ``58.0.C.11.160``
+- Sony Xperia 5 II **XQ-AS62** (SM8250), firmware ``58.0.A.28.51``
+
+Bootloader version on both:
+
+::
+
+  1320-2827_X_Boot_SM8250_LA1.0.1_Q_51
+
+Other SM8250 models (Xperia 1 II / Xperia Pro) and newer platforms (Xperia 5
+III, Xperia 10 series) are not covered by the q51 target and need a separate
+port; see ``docs/PORTING-GUIDE.md``.
+
+Unlike the Yoshino p114 target, SOG02 does **not** require an old XFL
+downgrade: the exploit works with the stock 58.0 firmware bootloader. Only the
+matching LinuxLoader module extracted from the stock bootloader is needed.
+
+The q51 target matches bootloader ``X_Boot_SM8250_LA1.0.1_Q_51`` from the
+58.0 firmware. On a phone originally on 58.2.x firmware, the older 58.0
+fastboot/bootloader component was flashed first to run the exploit (the 58.0
+bootloader does not enforce rollback protection on this path, as tested).
+Be careful with downgrading/relocking: relocking after flashing older firmware
+can trigger Xperia rollback protection and reject the older firmware before
+Android or userdata loads (see Recovery below).
+
+Firmware files and blobs
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Sony firmware-derived binaries are not shipped in this repository (they are
+proprietary Sony firmware and are listed in ``.gitignore``). The Makefile
+extracts ``LinuxLoader-q51.pe`` from a user-supplied stock bootloader:
+
+- Obtain stock firmware ``58.0.C.11.160`` for SOG02 (or ``58.0.A.28.51``
+  for XQ-AS62; the extracted LinuxLoader PE is the same).
+- Place its ``boot.zip`` in a ``58.0.C.11.160/`` directory (or place
+  ``bootloader_X_BOOT_SM8250_LA1_0_1_Q_51_X-FLASH-ALL-2389.sin`` or the
+  ``*-5EDA.sin`` variant in ``boot/``), then run ``make LinuxLoader-q51.pe``.
+  This requires ``uefi-firmware-parser``. Both the 2389 and 5EDA bootloader
+  variants extract the same PE hash.
+- XQ-AS62 users can likewise extract the PE from their own 58.0.A.28.51
+  bootloader (place its ``bootloader_X_BOOT_SM8250_LA1_0_1_Q_51_X-FLASH-ALL-*.sin``
+  in ``boot/`` and run ``make Q51_SIN=boot/<name>.sin LinuxLoader-q51.pe``), or
+  use any copy matching the hash below, and place it in the repository root.
+- Alternatively place an already extracted ``LinuxLoader-q51.pe`` in the
+  repository root. Expected SHA-256 of the verified PE:
+  ``a4402fad027e0ef4d7ab63e417778c8a9a15eb862016edaf5a1faa440f7c93f9``.
+
+The XFL blob linked from the XDA thread / SourceForge is for the Yoshino
+p114 setup only and is not needed for SOG02. Keeping firmware blobs out of
+the git repository follows upstream practice and avoids redistributing Sony
+binaries from the GPL source tree; prebuilt tools may be offered separately
+(for example as release assets) while the firmware module is extracted
+locally from stock firmware.
+
+Usage on SOG02
+^^^^^^^^^^^^^^
+
+The SOG02 flow uses the standard explicit xperable commands (the same
+two-step style as XZ1/XZ2):
+
+::
+
+  # 1. Patch LinuxLoader in RAM (target defaults: offset=0x80004, size=0x105000;
+  #    -o/-s may override them if needed)
+  $ ./xperable -v -v -v -V -V -B -U -4
+
+  # 2. Only after test4 reports "patched successfully", send unlock + reboot.
+  #    Do not reboot between these steps (the RAM patch is volatile).
+  $ ./xperable -c "oem unlock Y" -1 -c reboot -1
+
+You will normally see one 5-second timeout after the first large transfer;
+the tool retries with a short command and receives the ``DATA`` marker, then
+reports ``Got LinuxLoader base addr ...`` and ``patched successfully``. After
+the reboot verify with::
+
+  $ ./xperable -A
+  unlocked:yes
+  secure:no
+
+See ``docs/SOG02-unlock-writeup.md`` for the technical details, verified
+addresses, reliability test results and caveats (including the possible need
+to erase userdata if Android cannot decrypt old data after unlock).
+
+
+Recovery: "device is corrupt" / Android will not boot
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+There are two distinct causes on Xperia 5 II:
+
+1. **Rollback/downgrade protection (firmware version check).** Newer Xperia
+   bootloaders enforce rollback protection using the vbmeta rollback index.
+   If older firmware is installed (for example downgrading from Android
+   11/12 to Android 10), the bootloader can reject it before Android or
+   userdata is loaded, showing "Your device is corrupt". Erasing
+   metadata/userdata does **not** bypass this.
+
+   Tested sequence leading to this state: original 58.2.x firmware -> flash
+   older 58.0 fastboot/bootloader -> unlock via q51 exploit -> flash older
+   firmware -> relock. After the relock, the older firmware was rejected by
+   rollback protection before userdata. The generic community
+   "unlock -> flash older -> relock to reset vbmeta index" trick did **not**
+   clear this with the exploit's direct-state relock path on SOG02.
+
+   Recovery: flash firmware whose version/rollback index is at least the
+   originally installed version (for example restore the 58.2.x stock
+   firmware the phone came with) using Newflasher / Emma / Xperia Companion.
+   Do not rely on the patched ``oem unlock X`` relock to reset the rollback
+   index.
+
+2. **Unbootable slot / userdata encryption metadata mismatch.** The exploit
+   skips Sony's normal userdata erase. After unlock/re-lock toggling, old
+   encrypted userdata may not decrypt; boot failures can mark the active slot
+   unbootable. On SOG02 the following recovered this state:
+
+   ::
+
+     $ fastboot set_active a          # clears slot-unbootable
+     $ fastboot reboot fastboot       # fastbootd (userspace fastboot)
+     $ fastboot erase metadata        # if needed: fastboot erase userdata
+
+   This invalidates the old encrypted userdata (data loss) and lets Android
+   start fresh. It does not bypass rollback protection in case 1. To keep old
+   data before toggling state, return to locked state with the same q51
+   exploit's ``oem unlock X`` first. If you flashed or booted modified
+   boot/vbmeta images, also restore stock firmware matching the installed
+   build.
 
 
 Command Line Options

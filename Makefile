@@ -32,6 +32,12 @@ ifneq ($(wildcard target-q207.c),)
   DEPENDS += LinuxLoader-q207.pe
 endif
 
+ifneq ($(wildcard target-q51.c),)
+  DEFINES += TARGET_ABL_Q51
+  TARGETS += target-q51.c
+  DEPENDS += LinuxLoader-q51.pe
+endif
+
 ifeq ($(CROSS_BUILD),)
   CROSS_BUILD := native
   XPERABLE ?= xperable
@@ -39,6 +45,10 @@ ifeq ($(CROSS_BUILD),)
   CXX := g++
 ifneq ($(wildcard libusb-static/libusb-1.0.a),)
     LDFLAGS += -static -Llibusb-static
+endif
+ifneq ($(wildcard libusb-mingw/MinGW64/static/libusb-1.0.a),)
+    CFLAGS += -Ilibusb-mingw/include
+    LDFLAGS += -static -Llibusb-mingw/MinGW64/static
 endif
 
 else ifeq ($(CROSS_BUILD),mingw64)
@@ -88,7 +98,8 @@ else ifeq ($(CROSS_BUILD),i686)
   LDFLAGS += -static
 endif
 
-PEPARSE_CMAKE_OPTS += -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+PEPARSE_CMAKE_OPTS += -G "Unix Makefiles" \
+  -DCMAKE_BUILD_TYPE=RelWithDebInfo \
   -DDEFAULT_CXX_FLAGS=-std=c++14 -DCMAKE_CXX_FLAGS=-Wno-deprecated-declarations \
   -DCMAKE_COLOR_MAKEFILE=OFF -DCMAKE_MESSAGE_LOG_LEVEL=WARNING
 LDFLAGS += -Lpe-parse/build-$(CROSS_BUILD)/pe-parser-library
@@ -122,6 +133,13 @@ boot/bootloader_X_BOOT_SDM845_LA2_0_1_Q_207_X-FLASH-ALL-B6B5.sin:
 		echo -e "\nDownload stock firmware 52.1.A.3.49 version and copy"; \
 		echo -e "  $@\nfile into the boot subdirectory here.\n"; false; \
 	else unzip -q -n -d boot 52.1.A.3.49/boot.zip *-B6B5.sin; fi
+
+boot/bootloader_X_BOOT_SM8250_LA1_0_1_Q_51_X-FLASH-ALL-2389.sin:
+	@if [ ! -e 58.0.C.11.160 ]; then \
+		mkdir -p boot; \
+		echo -e "\nDownload stock firmware 58.0.C.11.160 (SOG02) and copy"; \
+		echo -e "  $@\nfile into the boot subdirectory here.\n"; false; \
+	else unzip -q -n -d boot 58.0.C.11.160/boot.zip *-2389.sin && chmod a-x boot/*.sin; fi
 
 %-$(CROSS_BUILD).o: %.c
 	$(CC) $(CFLAGS) -o $@ -c $<
@@ -187,15 +205,26 @@ LinuxLoader-q207.pe: boot/bootloader_X_BOOT_SDM845_LA2_0_1_Q_207_X-FLASH-ALL-B6B
 	uefi-firmware-parser -b -e -q -o boot/bootloader-q207/abl boot/bootloader-q207/abl_X_BOOT_SDM845_LA2_0_1_Q_207.mbn &>/dev/null
 	cp -p `find boot/bootloader-q207/abl -name section1.pe` $@
 
+# Override Q51_SIN to use another LA1.0.1_Q_51 bootloader variant (e.g. XQ-AS62)
+# placed under boot/.
+Q51_SIN ?= boot/bootloader_X_BOOT_SM8250_LA1_0_1_Q_51_X-FLASH-ALL-2389.sin
+
+LinuxLoader-q51.pe: $(Q51_SIN)
+	mkdir -p boot/bootloader-q51
+	tar xf $< -C boot/bootloader-q51
+	tar xf boot/bootloader-q51/bootloader.000 -C boot/bootloader-q51
+	uefi-firmware-parser -b -e -q -o boot/bootloader-q51/abl boot/bootloader-q51/abl_X_BOOT_SM8250_LA1_0_1_Q_51.mbn &>/dev/null
+	cp -p `find boot/bootloader-q51/abl -name section1.pe` $@
+
 clean:
 	rm -rf *-$(CROSS_BUILD).o pe-parse/build-$(CROSS_BUILD)
-	rm -rf boot/bootloader-o77 boot/bootloader-p114 boot/bootloader-p118 boot/bootloader-q207
+	rm -rf boot/bootloader-o77 boot/bootloader-p114 boot/bootloader-p118 boot/bootloader-q207 boot/bootloader-q51
 
 distclean: clean
 	rm -rf pe-parse/build-*
 	rm -f *.o
 	rm -f xperable xperable.native xperable.x86_64 xperable.exe xperable.aarch64 xperable.i686
-	rm -f LinuxLoader-o77.pe LinuxLoader-p114.pe LinuxLoader-p118.pe LinuxLoader-q207.pe boot/xfl-o77.mbn
+	rm -f LinuxLoader-o77.pe LinuxLoader-p114.pe LinuxLoader-p118.pe LinuxLoader-q207.pe LinuxLoader-q51.pe boot/xfl-o77.mbn
 
 fullclean: distclean
 	rm -rf pe-parse

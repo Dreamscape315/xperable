@@ -1,0 +1,168 @@
+﻿comChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn OfcomChargerDxe:: no Turn Off LED
+2, 2, ChargerLib:: no Turn Off LED
+2, 2, 2, 2, 2, 2, UEFI Total : 681 ms
+POST Time      [ 2570] OS Loader
+ - 0x0994AB000 [ 2574] LinuxLoader.efi
+Loader Build Info: Jul 31 2020 11:59:41
+VB: RWDeviceState: Succeed using rpmb!
+Boot counter is 724
+XBoot Init
+Init XBootPALAPILib
+Init TA API Lib
+XBOOT (1320-2827_X_Boot_SM8250_LA1.0.1_Q_51)
+Reading 325 bytes from RPMB, OK
+Reading 325 bytes from RPMB, OK
+XBoot MakeDecisions
+Check authenticated commands
+[ERROR @ ta_interface.c:325]:
+Unable to delete TA unit 2334
+Make Decisions
+PBA ID: V5023695A (1)
+Vendor(0x00000001)->Sony(0x77665501)
+2, 2, Setting existing handle
+Startup flags: [USB INSERTED] [HARD RESET]
+Warmboot reason: [NORMAL]
+[ERROR @ sony_boot_config_parser.c:740]:
+None or incorrect vbus_pulse configuration!
+2, 2, hwid0[1] hwid1[0] (productId:1)
+hwid0[1] hwid1[0] (productId:1)
+Reset keys pressed but released before shutdown timer expired. Booting normally.
+Service mode detected: [NONE]
+Collect command line additions
+Obtain backlight config
+Verify OEM unlock flag Request
+Generate authenticated channel nonce
+Booting Into Mission Mode
+Enable XHwreset
+S2 reset is enabled
+Setting existing handle
+GetVmData: No Vm data present! Status = (0x3)
+VM Hyp calls not present
+Booting from slot (_a)
+LoadImageAndAuth: 1590: CurrentSlot.Suffix=_a
+Load Image vbmeta_a total time: 1 ms 
+Load Image vbmeta_system_a total time: 1 ms 
+Load Image boot_a total time: 104 ms 
+Load Image dtbo_a total time: 27 ms 
+VB2: Authenticate complete! boot state is: orange
+VB2: boot state: orange(1)
+CheckValue: ADC value = 1784883
+ADC value = 1784883
+PanelId = 1
+DisplayDxe: Panel ID:0x00000000 [LCD] 
+DisplayDxe: Resolution 1080x2520 (1 intf)
+IDCF image path = fv1:\verifiedboot_state_orange_1080_2520.bmp.gz
+Reading 325 bytes from RPMB, OK
+VB: RWDeviceState: Succeed using rpmb!
+HwconfRevData is empty, not setting data
+Reading 325 bytes from RPMB, OK
+GetVmData: No Vm data present! Status = (0x3)
+CatCmdLineLegacy : CmdLine len: 484, ExtraCmdLine len: 0
+Memory Base Address: 0x80000000
+IDCF image path = fv1:\logo_sony_1080_2520.bmp.gz
+Memory Base Address: 0x80000000
+Apply Overlay total time: 398 ms 
+@@@ UpdateCmdLine mode = 0
+9, Cmdline: androidboot.hardware=qcom androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 androidboot.usbcontroller=a600000.dwc3 swiotlb=2048 loop.max_part=7 cgroup.memory=nok
+cmdline: "androidboot.hardware=qcom androidboot.memcg=1 lpm_levels.sle"\
+         "ep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_r"\
+         "tb.filter=0x237 service_locator.enable=1 androidboot.usbcont"\
+         "roller=a600000.dwc3 swiotlb=2048 loop.max_part=7 cgroup.memo"\
+         "ry=nokmem,nosocket reboot=panic_warm buildproduct=pdx206_kdd"\
+         "i buildid=EDO-2.2.0-KDDI-230210-1119 oemboot.earlymount=/dev"\
+         "/block/platform/soc/1d84000.ufshc/by-name/oem:/mnt/oem:ext4:"\
+         "ro,barrier=1:wait,slotselect,first_stage_mount buildvariant="\
+         "user androidboot.verifiedbootstate=orange androidboot.keymas"\
+         "ter=1 androidboot.vbmeta.device=PARTUUID=87ea1d55-4627-4a22-"\
+         "bfe0-7860349b4659 androidboot.vbmeta.avb_version=1.0 android"\
+         "boot.vbmeta.device_state=unlocked androidboot.vbmeta.hash_al"\
+         "g=sha256 androidboot.vbmeta.size=8704 androidboot.vbmeta.dig"\
+         "est=8230cf6f70ffba53c63e13145cbe14e84c1902752bc691e284d04b55"\
+         "7ee3d507 androidboot.vbmeta.invalidate_on_error=yes androidb"\
+         "oot.veritymode=enforcing androidboot.bootdevice=1d84000.ufsh"\
+         "c androidboot.boot_devices=soc/1d84000.ufshc androidboot.bas"\
+         "eband=mdm msm_drm.dsi_display0=somc,1_panel: androidboot.slo"\
+         "t_suffix=_a rootwait ro init=/init androidboot.dtbo_idx=0 an"\
+         "droidboot.dtb_idx=0  androidboot.bootloader=xboot oemandroid"\
+         "boot.xboot=1320-2827_X_Boot_SM8250_LA1.0.1_Q_51 androidboot."\
+         "serialno=QV7255YA54 startup=0x00008004 warmboot=0x77665501 o"\
+         "emandroidboot.babe09a9=00 oemandroidboot.babe137e=72 oemandr"\
+         "oidboot.babe087b=63303031353831 oemandroidboot.imei=35376696"\
+         "129254 oemandroidboot.securityflags=0x00000003".
+RAM Partitions
+Add Base: 0x0000000080000000 Available Length: 0x000000003BB00000 
+Add Base: 0x0000000180000000 Available Length: 0x0000000100000000 
+Add Base: 0x00000000C0000000 Available Length: 0x00000000C0000000 
+ERROR: Could not get splash memory region node
+Update Device Tree total time: 82 ms 
+
+Shutting Down UEFI Boot Services: 9121 ms
+EFI_UdonStop Stop DebugPort for anti-corroding
+ 

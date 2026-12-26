@@ -9,6 +9,7 @@ static const int p114_offset = 0x30;
 static const int p114_size = 0xf3f880;
 
 static const int64_t p114_test3_hitadj = -0x97ffedb3LL + 0x28E64LL - 4LL;
+static const int64_t p114_test3_baseadj = -(0x97ffedb3LL + 0x28E64LL);
 static const int p114_stage1_cont = 0x28DC8;
 static const char p114_test4_cmd[] = "flash:fb";
 

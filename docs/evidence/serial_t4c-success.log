@@ -1,0 +1,7 @@
+﻿Handling Cmd: getvar:version-bootloader
+19, 19, Handling Cmd: getvar:unknown
+19, 19, Handling Cmd: download:0009a010
+Download Finished
+Handling Cmd: flash:fb
+Partition not found : fb_a
+
