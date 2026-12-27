@@ -430,3 +430,9 @@ Unlock result (unlocked:yes/no after reboot):
 - `docs/SOG02-unlock-writeup.md` — full SOG02 technical writeup.
 - `j4nn/xperable-master/target-q51.c` — reference implementation of the
   working q51 target (use as the template for new models).
+- `porting/pe_scan.py` — quick static-anchor scan for a LinuxLoader PE
+  (command table, download handler helper/`stage1_cont`, fastboot RX/TX buffer
+  sizes, RPMB commit helper candidates).
+- `docs/STATIC-ANALYSIS-new-devices.md` — static feasibility analysis for
+  XA2 (Oreo/Pie), Xperia 10 / 10 Plus, Xperia 1 III / 5 III (SM8350) and
+  Xperia 1 IV (SM8450), including the 1 MB vs 16 MB fastboot RX-buffer split.

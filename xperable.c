@@ -110,6 +110,9 @@ struct xperable_target {
 #ifdef TARGET_ABL_Q51
 #include "target-q51.c"
 #endif
+#ifdef TARGET_ABL_XA2O
+#include "target-xa2o.c"
+#endif
 
 
 static struct xperable_target yoshino_abl_targets[] = {
@@ -127,6 +130,9 @@ static struct xperable_target yoshino_abl_targets[] = {
 #endif
 #ifdef TARGET_ABL_Q51
     XPERABLE_TARGET("X_Boot_SM8250_LA1.0.1_Q_51", q51),
+#endif
+#ifdef TARGET_ABL_XA2O
+    XPERABLE_TARGET("X_Boot_SDM630_LA1.0_O_123", xa2o),
 #endif
     { .ablver = NULL }
 };

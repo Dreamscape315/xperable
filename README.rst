@@ -11,7 +11,9 @@ models for Tama platform.
 
 This fork additionally supports the Sony Xperia 5 II (SOG02, SM8250,
 bootloader ``X_Boot_SM8250_LA1.0.1_Q_51``) - see `SM8250 Device Setup
-(Xperia 5 II / SOG02)`_ below. The SOG02 port was developed and device-tested
+(Xperia 5 II / SOG02)`_ below - and the Sony Xperia XA2 (H3123, SDM630)
+on the Oreo bootloader ``X_Boot_SDM630_LA1.0_O_123`` - see `SDM630 Oreo
+Setup (Xperia XA2)`_ below. The SOG02 port was developed and device-tested
 by the fork author; technical details are in ``docs/SOG02-unlock-writeup.md``
 and a porting guide for other models is in ``docs/PORTING-GUIDE.md``.
 
@@ -294,6 +296,36 @@ There are two distinct causes on Xperia 5 II:
    exploit's ``oem unlock X`` first. If you flashed or booted modified
    boot/vbmeta images, also restore stock firmware matching the installed
    build.
+
+
+SDM630 Oreo Setup (Xperia XA2)
+------------------------------
+
+The ``xa2o`` target supports the Sony Xperia XA2 (H3123) Oreo bootloader
+``1310-0301_X_Boot_SDM630_LA1.0_O_123`` (firmware ``50.1.A.13.123``).
+On hardware the USB buffer to LinuxLoader distance is deterministic
+``D = 0x100000`` (same for locked and unlocked state), with first-phase
+size ``0x106000`` and LinuxLoader payload size ``0xe0000``.
+
+Like the other targets it needs the matching ``LinuxLoader-xa2o.pe`` blob
+(extracted from the Oreo bootloader; not committed to git, listed in
+``.gitignore``). Expected SHA-256 of the verified PE:
+``9f11569778a1fd7531ab457abae69c8e7eb07495f3246cea6be18eafd8a5b8c1``.
+
+Usage is the same two-step flow as SOG02 (see the commands above), with
+the Oreo bootloader selected by ``xperable -B``::
+
+  $ ./xperable -v -V -B -U -4
+  $ ./xperable -c "oem unlock Y" -1 -c reboot -1
+
+``oem unlock X`` re-locks and ``oem unlock Y`` unlocks. The fastboot
+``getvar unlocked`` value is registered at boot, so reboot before checking
+the new state. The target includes the Oreo-specific cache-maintenance hook
+at ``0x20b48`` -> code cave ``0xdf600`` needed to make patched code
+reliable on this bootloader; technical details and anchors are in
+``docs/STATIC-ANALYSIS-new-devices.md``. The Pie bootloader
+(``X_Boot_SDM630_LA3.0_P_38``) on the same phone is not reachable with this
+exploit (LinuxLoader is beyond the 16 MB receive cap).
 
 
 Command Line Options

@@ -38,6 +38,12 @@ ifneq ($(wildcard target-q51.c),)
   DEPENDS += LinuxLoader-q51.pe
 endif
 
+ifneq ($(wildcard target-xa2o.c),)
+  DEFINES += TARGET_ABL_XA2O
+  TARGETS += target-xa2o.c
+  DEPENDS += LinuxLoader-xa2o.pe
+endif
+
 ifeq ($(CROSS_BUILD),)
   CROSS_BUILD := native
   XPERABLE ?= xperable
