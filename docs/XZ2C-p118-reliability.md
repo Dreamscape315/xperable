@@ -79,3 +79,26 @@ On the unlocked XZ2C with `p118_unlocked_size` + helper stubs:
   `0xb40f90`, bases `0x988be000` / `0x988ba000`, distances `0xb2b000`
 - Earlier same-boot retries without reboot failed (stale i-cache), and the
   default locked-layout size `0x400f90` did not reach the unlocked layout.
+
+## Relock / unlock state toggling reliability
+
+On the unlocked XZ2C, four full relock/unlock cycles were run across fresh
+`reboot-bootloader` boots:
+
+- relock: fresh boot -> test5 patch (auto size `0xb40f90`, unlocked layout)
+  -> `oem unlock X` -> `reboot-bootloader` -> `getvar:unlocked` = `no` (4/4)
+- unlock: fresh boot (auto size `0x400f90`, locked layout) -> test5 patch
+  -> `oem unlock Y` -> `reboot-bootloader` -> `getvar:unlocked` = `yes` (4/4)
+
+Observed quirks:
+
+- The patched p118 OEM handler can reply `Device already unlocked` for both
+  `oem unlock X` and `oem unlock Y` while still changing the stored state;
+  verify with `getvar:unlocked` after reboot rather than relying on the reply
+  text alone.
+- In one unlock cycle the `oem unlock Y` USB reply was lost to a brief
+  pipe-error/disconnect, but the state was `unlocked:yes` after the reboot.
+  Scripts should verify the post-reboot state.
+- The auto-size logic selected `0xb40f90` on unlocked boots and `0x400f90`
+  on locked boots, with observed unlocked distances ~`0xb1d000..0xb2b000`
+  and locked distances ~`0x3f3000..0x3fd000`.
