@@ -12,6 +12,7 @@
 
 static const int q51_offset = 0x80004;
 static const int q51_size   = 0x105000;
+static const int q51_unlocked_size = 0;
 
 static const int64_t q51_test3_hitadj  = -0x97ffeebfLL + 0x36A70LL - 4LL;
 static const int64_t q51_test3_baseadj = -(0x97ffeebfLL + 0x36A70LL);

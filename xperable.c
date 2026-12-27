@@ -51,6 +51,7 @@ struct xperable_target {
     const char *llname;
     int offset;
     int size;
+    int unlocked_size;
     testx_patch_t setup_test2;
     testx_patch_t setup_test3;
     int64_t test3_hitadj;
@@ -76,6 +77,7 @@ struct xperable_target {
         .llname = "LinuxLoader-" #blv ".pe", \
         .offset = blv ## _offset, \
         .size = blv ## _size, \
+        .unlocked_size = blv ## _unlocked_size, \
         .setup_test2 = blv ## _setup_test2, \
         .setup_test3 = blv ## _setup_test3, \
         .test3_hitadj = blv ## _test3_hitadj, \
@@ -216,6 +218,14 @@ static int getvar_single(struct fbusb *dev, const char *var)
             set_xperable_target(rxbuff);
     }
     return res;
+}
+
+static int getvar_unlocked(struct fbusb *dev)
+{
+    int res;
+    snprintf(txbuff, sizeof(txbuff), "getvar:unlocked");
+    res = fbusb_strcmd(dev, txbuff, rxbuff, 65);
+    return (res == FASTBOOT_OKAY && strcmp(rxbuff, "yes") == 0);
 }
 
 static int test0(struct fbusb *dev, int size, int offset, const char *cmd)
@@ -1195,14 +1205,16 @@ int main(int argc, char **argv)
             if (offset < 0)
                 offset = target->offset;
             if (size < 0)
-                size = target->size;
+                size = (target->unlocked_size && getvar_unlocked(dev)) ?
+                       target->unlocked_size : target->size;
             break;
         case 'B':
             getvar_single(dev, "version-bootloader");
             if (offset < 0)
                 offset = target->offset;
             if (size < 0)
-                size = target->size;
+                size = (target->unlocked_size && getvar_unlocked(dev)) ?
+                       target->unlocked_size : target->size;
             break;
         case 'U': getvar_single(dev, "unknown"); break;
         case '0': res = test0(dev, size, offset, cmd); break;

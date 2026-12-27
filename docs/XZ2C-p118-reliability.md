@@ -1,0 +1,81 @@
+# XZ2C / Tama p118 reliability notes
+
+Findings from testing on an already-unlocked Xperia XZ2 Compact (XZ2C) with
+bootloader `1310-7079_X_Boot_SDM845_LA2.0_P_118` (LinuxLoader-p118.pe).
+
+## Memory layout
+
+- On a **locked** Tama device running the 58.0-era/`LA2_0_P_118` setup, the
+  LinuxLoader image sits around `D = LinuxLoader - USB_buffer ≈ 0x3f7000`
+  from the fastboot USB buffer, which is why the middle p118 default size is
+  `0x400f90` (offset `0x2a7000`).
+- On this **already-unlocked** XZ2C, the layout is randomized differently:
+  observed distances were `0xb1d000`, `0xb26000`, `0xb28000`, `0xb29000`,
+  `0xb2b000`, `0xb2d000`. The layout remains page aligned, and the
+  LinuxLoader base varied around `0x988b7000..0x988c5000` with the USB buffer
+  around `0x97d8c000..0x97da2000`.
+- A transfer size of `0xb40f90` reaches the low LinuxLoader helpers for this
+  unlocked layout and was verified with p118 test5.
+
+## Host auto-size for unlocked Tama
+
+`target-p118.c` now defines `p118_unlocked_size = 0xb40f90`. In `xperable.c`,
+the `-B`/`-A` target-selection paths query `getvar:unlocked`; when it returns
+`yes`, the default size becomes `0xb40f90` instead of the locked-layout
+`0x400f90`. An explicit `-s` still overrides the default.
+
+So on an unlocked XZ2C, this works without manually choosing a size:
+
+```powershell
+.\xperable -v -v -v -V -V -B -U -5
+```
+
+(`-B -U -5` is the recommended Tama flow; test5 is the Tama patch path used by
+upstream docs.)
+
+## Helper stubs in p118 test5
+
+`p118_setup_test5()` fills the overflow pages with a trap branch and
+previously placed hitcode only for the download-size parser (`0x6bf8`) and
+formatter (`0x1f30`), etc. Other low helpers called during the fastboot
+download/response path were overwritten by the fill:
+
+- `0x6258` — strlen-like helper used before and after the size parser
+- `0x4f2c` — bounded copy helper used for the response marker
+- `0x447c` / `0x44c0` — checks called after response send
+
+Previously these only worked when their original code happened to still be in
+i-cache from prior fastboot commands. Tama test5 now places working stubs at
+the corresponding page-relative offsets in every overflow page:
+
+- page offset `0x258`: simple byte strlen stub
+- page offset `0xf2c`: branch to a copy stub at page offset `0x300`
+- page offset `0x47c` / `0x4c0`: `mov w0,#0; ret` stubs
+
+This removes the stale-cache dependency for those helpers and improved fresh
+boot reliability on XZ2C.
+
+## Reboot between attempts
+
+The remaining cache caveat: if a first phase attempt fails and leaves original
+helper code cached (for example a failed test4/test5), a retry in the *same*
+fastboot boot can execute stale cached helper code instead of the newly
+overwritten hitcode and silently miss.
+
+Always reboot back to fastboot between exploit attempts:
+
+```powershell
+.\xperable -c reboot-bootloader -1
+```
+
+`reboot-bootloader` was verified working on the unlocked XZ2C.
+
+## Verification summary
+
+On the unlocked XZ2C with `p118_unlocked_size` + helper stubs:
+
+- Fresh boot, explicit `-s 0xb40f90 -5`: 6/6 successful `patched successfully`
+- Fresh boot, auto-size `-B -U -5` (no `-s`): 2/2 successful, size reported
+  `0xb40f90`, bases `0x988be000` / `0x988ba000`, distances `0xb2b000`
+- Earlier same-boot retries without reboot failed (stale i-cache), and the
+  default locked-layout size `0x400f90` did not reach the unlocked layout.

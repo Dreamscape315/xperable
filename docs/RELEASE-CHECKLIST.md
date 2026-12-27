@@ -88,6 +88,9 @@ release notes.
   .\xperable -c "oem unlock Y" -1 -c reboot -1
   ```
 - Note that one 5-second response timeout on the first transfer is normal.
+- Tama p118 reliability changes are documented/tested: unlocked auto-size
+  (`getvar:unlocked` -> `0xb40f90`), test5 low-helper stubs, reboot between
+  attempts (XZ2C fresh-boot 8/8 success after fixes).
 - Recovery from "device is corrupt" is documented with both causes:
   rollback/downgrade protection rejecting older firmware (flash firmware at/above
   rollback index or relock to reset index) and unbootable slot/encryption

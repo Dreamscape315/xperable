@@ -308,6 +308,19 @@ platform generation and Sony firmware family. Likely outcomes:
   for the exact build, `version-bootloader` string, extracted
   `LinuxLoader-*.pe`, and `test2`/`test3` outputs.
 
+### Xperia XZ2 Compact / Tama p118 reliability
+
+On an already-unlocked XZ2C (`1310-7079_X_Boot_SDM845_LA2.0_P_118`), the
+unlocked layout randomized LinuxLoader about `0xb1d000..0xb2d000` from the
+USB buffer (page-aligned), rather than the locked-layout `~0x3f7000`. The
+p118 target now auto-selects `0xb40f90` as the default size when
+`getvar:unlocked` is `yes`, and test5 provides working page-relative stubs for
+overwritten low helpers (`0x6258` strlen, `0x4f2c` copy, `0x447c`/`0x44c0`
+checks) instead of relying on stale i-cache. Always `fastboot
+reboot-bootloader` to a fresh boot between attempts; a failed attempt can
+leave cached original helper code so a same-boot retry misses. See
+``docs/XZ2C-p118-reliability.md``.
+
 ### Xperia 10 / 10 Plus — SDM630 / SDM636
 
 These are older mid-range Sony devices (2019 era, Android 9/10). Approach:

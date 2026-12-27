@@ -149,6 +149,17 @@ firmware versions, so you may need to downgrade in order to use the exploit.
 Flash only the ``boot`` subdirectory of 52.0.A.8.50 stock fw version skipping
 flash of everything else.
 
+Reliability notes for already-unlocked Tama devices (tested on XZ2C with
+``LA2.0_P_118``): the unlocked memory layout places LinuxLoader roughly
+``0xb1d000..0xb2d000`` above the USB buffer instead of ``~0x3f7000``. When
+``getvar:unlocked`` reports ``yes``, ``xperable -B`` automatically selects
+the larger p118 default size ``0xb40f90`` (an explicit ``-s`` still
+overrides). p118 test5 also includes working stubs for overwritten low
+helpers (strlen/copy/check) so it does not depend on stale i-cache. Reboot
+back to fastboot between attempts; a failed attempt can leave stale cached
+helper code and make a same-boot retry miss. See
+``docs/XZ2C-p118-reliability.md`` for details.
+
 
 SM8250 Device Setup (Xperia 5 II / SOG02)
 ------------------------------------------
