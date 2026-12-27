@@ -102,3 +102,28 @@ Observed quirks:
 - The auto-size logic selected `0xb40f90` on unlocked boots and `0x400f90`
   on locked boots, with observed unlocked distances ~`0xb1d000..0xb2b000`
   and locked distances ~`0x3f3000..0x3fd000`.
+## Locked-layout shift after slot/custom-ROM state changes (2026-12-27)
+
+Further testing on the same XZ2C (SO-05K Docomo, serial `BH90113ND1`) showed
+that the **unlocked** layout stayed stable (`D` around `0xb1d000..0xb2d000`,
+auto size `0xb40f90` continued to work), while the **locked** layout shifted:
+
+- Original locked-cycle runs: `D ~= 0x3f3000..0x3fd000` with `size=0x400f90`.
+- Later locked boots (after custom-ROM install attempts / slot-state changes):
+  `D = 0x316000`, `0x32e000`, and `0x356000`.
+  - `size=0x340000` hit when `D` was `0x316000`/`0x32e000`.
+  - `size=0x360000` hit when `D` was `0x356000`.
+  - `size=0x400f90` crashed with a Pipe error when `D` was lower, because
+    overshooting LinuxLoader by roughly `0xa0000+` overwrote code needed
+    before the hitcode returned.
+- Clearing `slot-unbootable` while unlocked via
+  `fastboot set_active a`, `set_active b`, `set_active a` cleared both slot
+  flags (`slot-unbootable:a/b:no`) but did **not** restore the old
+  `~0x3f3000` layout; `0x400f90` still crashed on the next locked boot and
+  locked `D` measured `~0x356000`.
+
+So `p118_unlocked_size = 0xb40f90` remains valid, but the fixed locked default
+`0x400f90` is not safe across firmware/slot changes. Until an adaptive
+locked-size probe is implemented, avoid blind relocks with the release script
+and use the observed fresh-boot distances or explicit smaller `test5` sizes
+(`-s 0x340000` / `-s 0x360000`) with a reboot between attempts.
