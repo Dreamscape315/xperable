@@ -1,6 +1,22 @@
 xperable - Xperia ABL fastboot Exploit
 ======================================
 
+.. note::
+
+   **About this fork (Dreamscape315/xperable)**
+
+   Based on `j4nn/xperable` and `jacc-droid-hub/xperable`. In addition to
+   the upstream supported devices (Yoshino / Tama / Xperia XA2 / Xperia 5 II
+   SOG02 & XQ-AS62), this fork adds and verifies:
+
+   - **New target — Sony Xperia 1 II (docomo SO-51A, SM8250):** `q44a`
+     (bootloader `1320-2827_X_Boot_SM8250_LA1.0_Q_44-A`, firmware
+     `58.0.B.8.107`), device-verified (upstream PR #2 <https://github.com/jacc-droid-hub/xperable/pull/2>_).
+     See SM8250 Device Setup (Xperia 1 II / SO-51A, q44a)_ below.
+   - **Device-verified on existing `q51` target — Sony Xperia 5 II (SoftBank A002SO, SM8250):**
+     confirmed with bootloader from `58.0.D.3.144` (upstream PR #1 <https://github.com/jacc-droid-hub/xperable/pull/1>_).
+     See SM8250 Device Setup (Xperia 5 II / SOG02)_ below.
+
 The xperable tool is an exploit leveraging CVE-2021-1931 Android Boot Loader
 vulnerability of fastboot usb interface on Sony Yoshino and Tama platforms,
 based on Qualcomm Snapdragon 835 (MSM8998) and SDM845 chipsets.
