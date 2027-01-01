@@ -333,12 +333,25 @@ Usage on SO-51A
   # 1. Distance probe (expect distance = 0x104904, D = 0x100000)
   $ ./xperable -B -U -3
 
-  # 2. Patch LinuxLoader in RAM (defaults: offset=0x80004, size=0x105000)
+  # 2. Reboot into a fresh fastboot. test3 patches LinuxLoader RAM and leaves
+  #    stale code in the i-cache, so test4 must NOT run in the same boot as
+  #    test3 or as a previous (failed) test4 attempt.
+  $ adb reboot bootloader     # or: hold Power+VolUp, then VolUp for fastboot
+
+  # 3. Patch LinuxLoader in RAM (defaults: offset=0x80004, size=0x105000)
   $ ./xperable -v -v -v -V -V -B -U -4
 
-  # 3. Only after "patched successfully": unlock + reboot (do not reboot
+  # 4. Only after "patched successfully": unlock + reboot (do not reboot
   #    in between, the RAM patch is volatile)
   $ ./xperable -c "oem unlock Y" -1 -c reboot -1
+
+The 5-second ``Operation timed out`` message after the first large transfer
+is expected: the tool retries with the short ``download:`` command and should
+receive the ``DATA`` marker (``Got LinuxLoader base addr ...``). If that
+retry is answered with ``FAIL`` instead, test4 ran in a boot where
+LinuxLoader RAM was already modified (same boot as test3, or a previous
+test4 attempt): reboot into a fresh fastboot and run ``-4`` directly,
+without ``-3``.
 
 After the reboot ``./xperable -A`` reports ``unlocked:yes`` / ``secure:no``.
 As with q51, the exploit skips Sony's userdata erase; old encrypted userdata

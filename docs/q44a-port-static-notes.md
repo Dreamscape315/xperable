@@ -26,6 +26,12 @@ running `58.2.B.0.520` succeeded. The device reported:
   `Got LinuxLoader base addr 0x994ba000 (0xaa5cb111)`,
   `LinuxLoader @ 0x994ba000 patched successfully (usb buff @ 0x993ba000,
   distance = 0x00100000)` — first try.
+  A fresh boot is required: test3 patches LinuxLoader RVA 0x4904 and writes
+  `state+0x38` (`0xb3f88`) = module base before branching into the
+  `bl fastboot_fail` site at 0x36968, and the i-cache keeps that helper
+  line. Running test4 in the same boot as test3 (or after a failed test4
+  attempt) makes the retry `download:` command return `FAIL` instead of the
+  `DATA` marker; reboot into fastboot and run `-4` directly, without `-3`.
 - `oem unlock Y` -> `OKAY`, `reboot` -> `OKAY`; after reboot the phone came
   up unlocked. (While still locked, the Q-44-A bootloader also booted the
   installed 58.2.B.0.520 Android 12 normally, verifiedbootstate green.)
@@ -116,6 +122,10 @@ PE for offline checking.
 - `q44a_setup_test2` is the legacy q51 block (signature updated only by the
   shared word; return-offset constant 0x44dc is q51-specific) and is unused.
   Do not rely on test2.
+- Always run test4 on a fresh fastboot boot (reboot after test3, and after
+  any failed test4 attempt). The first 5-second timeout after the first big
+  transfer is normal; the following retry must answer `DATA` + marker, not
+  `FAIL` (see the device verification note above).
 - test5 shares the verified first-phase handler but was not run on SO-51A;
   test6-9 (`-x`, VerifiedBootDxe patches) are stubs.
 - Relock (`oem unlock X`) and any re-run of the exploit on the unlocked
