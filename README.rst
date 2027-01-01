@@ -333,10 +333,12 @@ Usage on SO-51A
   # 1. Distance probe (expect distance = 0x104904, D = 0x100000)
   $ ./xperable -B -U -3
 
-  # 2. Reboot into a fresh fastboot. test3 patches LinuxLoader RAM and leaves
-  #    stale code in the i-cache, so test4 must NOT run in the same boot as
-  #    test3 or as a previous (failed) test4 attempt.
-  $ adb reboot bootloader     # or: hold Power+VolUp, then VolUp for fastboot
+  # 2. Reboot into a fresh fastboot. test3 fills the low LinuxLoader region
+  #    (RVA 0x0..0x4fff) with probe blocks, sets state+0x38 (0xb3f88) to the
+  #    module base and leaves its 0x4904 block in the i-cache, so test4 must
+  #    NOT run in the same boot as test3 or as a previous (failed) attempt.
+  $ fastboot reboot-bootloader   # may boot Android here; then: adb reboot bootloader
+                                 # or force reboot (Power+VolUp), hold VolUp for fastboot
 
   # 3. Patch LinuxLoader in RAM (defaults: offset=0x80004, size=0x105000)
   $ ./xperable -v -v -v -V -V -B -U -4
@@ -348,9 +350,9 @@ Usage on SO-51A
 The 5-second ``Operation timed out`` message after the first large transfer
 is expected: the tool retries with the short ``download:`` command and should
 receive the ``DATA`` marker (``Got LinuxLoader base addr ...``). If that
-retry is answered with ``FAIL`` instead, test4 ran in a boot where
-LinuxLoader RAM was already modified (same boot as test3, or a previous
-test4 attempt): reboot into a fresh fastboot and run ``-4`` directly,
+retry is answered with ``FAIL`` instead, the fastboot session is most likely
+stale (test4 ran in the same boot as test3, or in a boot with an earlier
+failed test4 attempt): reboot into a fresh fastboot and run ``-4`` directly,
 without ``-3``.
 
 After the reboot ``./xperable -A`` reports ``unlocked:yes`` / ``secure:no``.

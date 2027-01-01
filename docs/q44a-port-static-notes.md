@@ -26,12 +26,14 @@ running `58.2.B.0.520` succeeded. The device reported:
   `Got LinuxLoader base addr 0x994ba000 (0xaa5cb111)`,
   `LinuxLoader @ 0x994ba000 patched successfully (usb buff @ 0x993ba000,
   distance = 0x00100000)` — first try.
-  A fresh boot is required: test3 patches LinuxLoader RVA 0x4904 and writes
-  `state+0x38` (`0xb3f88`) = module base before branching into the
-  `bl fastboot_fail` site at 0x36968, and the i-cache keeps that helper
-  line. Running test4 in the same boot as test3 (or after a failed test4
-  attempt) makes the retry `download:` command return `FAIL` instead of the
-  `DATA` marker; reboot into fastboot and run `-4` directly, without `-3`.
+  A fresh boot is required: test3 fills the low LinuxLoader region
+  (RVA 0x0..0x4fff) with probe blocks (plus the strlen stub at 0x43bc), and
+  the block executed at 0x4904 writes `state+0x38` (`0xb3f88`) = module
+  base before branching into the `bl fastboot_fail` site at 0x36968; that
+  block stays in the i-cache. Running test4 in the same boot as test3 (or
+  after a failed test4 attempt) makes the retry `download:` command return
+  `FAIL` instead of the `DATA` marker; reboot into fastboot and run `-4`
+  directly, without `-3`.
 - `oem unlock Y` -> `OKAY`, `reboot` -> `OKAY`; after reboot the phone came
   up unlocked. (While still locked, the Q-44-A bootloader also booted the
   installed 58.2.B.0.520 Android 12 normally, verifiedbootstate green.)
